@@ -1,6 +1,6 @@
 # Junction Flow
 
-[English](README.md)
+[Paradox Mods에서 구독](https://mods.paradoxplaza.com/mods/175298/Windows) · [English](README.md)
 
 녹색 신호가 계속 켜져 있는데도 앞차를 따라가던 차량들이 한 대씩 정지선 앞에서 멈추는 현상을 완화합니다. 기본값은 **자동 보정**입니다. 특정 교차로의 출구 공간 검사를 생략하려면 직접 선택해야 합니다.
 

@@ -1,6 +1,6 @@
 # Junction Flow
 
-[한국어 사용법](README.ko.md)
+[Subscribe on Paradox Mods](https://mods.paradoxplaza.com/mods/175298/Windows) · [한국어 사용법](README.ko.md)
 
 Junction Flow is a Cities: Skylines II code mod for signalized intersections where vehicles keep stopping one by one on green. It has two modes. Automatic checks are on by default. Skipping the exit check requires a separate choice at each junction.
 
