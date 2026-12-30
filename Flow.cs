@@ -14,7 +14,7 @@ namespace JunctionFlow
 {
     internal static class Flow
     {
-        internal static int Failed, Reviewed, Accepted, Manual;
+        internal static int Failed, Reviewed, Accepted, Manual, Guarded, Unknown;
         internal static bool CanBypass(Flags flags) =>
             (flags & (Flags.TrafficLights | Flags.Stop | Flags.LevelCrossing | Flags.Forbidden |
                 Flags.Roundabout | Flags.Runway | Flags.Approach)) == Flags.TrafficLights;
@@ -33,7 +33,7 @@ namespace JunctionFlow
 
         internal static void Install(Harmony harmony)
         {
-            Failed = Reviewed = Accepted = Manual = 0;
+            Failed = Reviewed = Accepted = Manual = Guarded = Unknown = 0;
             var target = AccessTools.Method(typeof(CarLaneSpeedIterator), "CheckSpace", new[] {
                 typeof(Entity), typeof(float2), typeof(NativeArray<CarNavigationLane>), typeof(Entity).MakeByRefType() });
             if (target == null || target.ReturnType != typeof(bool)) throw new MissingMethodException("CheckSpace");
@@ -50,7 +50,18 @@ namespace JunctionFlow
                 // Re-read the live lane owner here. A tag only chooses the job and
                 // never grants an exception on a later intersection or a changed route.
                 if (UserSelected(ref __instance, __0, __1))
+                {
+                    // A blocked or unreadable exit keeps the game's original refusal
+                    // and blocker. Never fall through to the automatic exception.
+                    var exit = ExitGuard.Inspect(ref __instance, __0, __1, __2);
+                    if (exit != ExitGuard.Status.Open)
+                    {
+                        if (exit == ExitGuard.Status.Blocked) Interlocked.Increment(ref Guarded);
+                        else Interlocked.Increment(ref Unknown);
+                        return;
+                    }
                     Interlocked.Increment(ref Manual);
+                }
                 else if (Schedule.Overrides.HasLayout(__instance.m_Entity) ||
                     !Clear(ref __instance, __0, __1, __2, __3)) return;
                 __result = true;

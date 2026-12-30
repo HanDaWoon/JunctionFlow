@@ -12,7 +12,7 @@ using HarmonyLib;
 using UnityEngine;
 
 [assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.2.1.0")]
 namespace JunctionFlow
 {
     public sealed class Mod : IMod
@@ -42,7 +42,7 @@ namespace JunctionFlow
                 SelectionUI.Install(updates);
                 updates.UpdateAfter<ApproachSystem, CarNavigationSystem>(SystemUpdatePhase.GameSimulation);
                 Loaded = true;
-                Debug.Log("[JunctionFlow] 1.1.0 enabled=" + Enabled);
+                Debug.Log("[JunctionFlow] 1.2.1 enabled=" + Enabled);
             }
             catch (Exception e)
             {
@@ -94,8 +94,8 @@ namespace JunctionFlow
                 [settings.GetOptionTabLocaleID("General")] = korean ? "일반" : "General",
                 [settings.GetOptionLabelLocaleID(key)] = korean ? "교차로 자동 보정 및 수동 설정 사용" : "Enable automatic and selected junction rules",
                 [settings.GetOptionDescLocaleID(key)] = korean
-                    ? "짧은 출구의 직진 차량을 자동으로 보정합니다. 직접 선택한 교차로에서는 녹색 신호일 때 출구 공간 검사를 생략합니다. 이 옵션을 끄면 선택한 위치를 유지한 채 두 기능이 중지됩니다."
-                    : "Recheck short exits automatically and skip the exit space check on green at selected junctions. Turn off to suspend both rules while keeping your selections."
+                    ? "짧은 출구의 직진 차량을 자동으로 보정합니다. 선택한 교차로에서는 녹색에 출구 검사를 생략하되, 정체로 진입할 공간이 부족한 방향에는 기본 검사를 적용합니다. 꺼도 선택한 위치는 유지됩니다."
+                    : "Recheck short exits automatically. At selected junctions, skip the check on green unless a queue leaves too little room on that exit. Turn off to suspend both rules while keeping your selections."
             };
         }
         public void Unload() {}

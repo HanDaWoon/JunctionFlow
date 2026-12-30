@@ -14,10 +14,14 @@ The automatic rule is limited to straight green movements. The crossing must be 
 
 1. Click the traffic light button **Junction exit checks** at the top left.
 2. Click the center of a signalized road junction. The highlighted ring shows which junction you picked.
-3. Choose **Skip exit check here**. The green ring indicates an override. Normal signals, pedestrian and vehicle conflict checks still apply.
+3. Choose **Skip exit check here**. The green ring and **Manual override** label show your saved choice. The panel does not report live traffic conditions.
 4. Choose **Restore automatic checks** to undo it. **Restore all** asks for confirmation before clearing every override in the current city. Right-click or press Escape to leave the tool.
 
-**Use this selectively.** An override allows eligible vehicles, including turning vehicles, to proceed on green even if there is no space beyond the junction. A blocked exit can result in vehicles standing inside the intersection and obstructing cross traffic. Restore automatic checks if queues spread into the crossing.
+In manual mode, eligible vehicles going straight or turning on green normally skip the exit space check. If the mod detects that a blocked exit leaves no room for a vehicle, the game's normal space check applies again **only in that direction**. When space opens up, the override resumes automatically. Your selection stays in place throughout.
+
+When a stopped vehicle or crawling queue is ahead, the mod checks room for the entering vehicle and traffic already crossing. It counts the length of each tractor and trailer with one following gap per rig. A parallel vehicle that has fully cleared the path can be ignored even if the game still lists it on the lane. If the exit cannot be checked, the game's refusal stands.
+
+**Vehicles can still block the junction.** The mod only reconsiders a refusal from the game. It cannot force a vehicle to stop if the game already allowed it through or skipped the check. An exit can also become blocked after a vehicle starts moving. Restore automatic checks if vehicles stop inside the junction and obstruct cross traffic. The game continues to check signals, pedestrians and vehicle conflicts in both modes.
 
 The selection belongs to that intersection in that city. Save normally to keep it. Rebuilding an intersection can replace the node and require a new selection. In **Options → Junction Flow**, turning the mod's rule off pauses both modes and retains your picks. Disable the mod and restart to unload the navigation patches.
 

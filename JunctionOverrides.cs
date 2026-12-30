@@ -37,6 +37,8 @@ namespace JunctionFlow
         }
 
         internal bool HasLayout(Entity car) => layouts.HasBuffer(car);
+        internal bool TryLayout(Entity car, out DynamicBuffer<LayoutElement> parts) =>
+            layouts.TryGetBuffer(car, out parts);
 
         internal bool Contains(Entity lane)
         {

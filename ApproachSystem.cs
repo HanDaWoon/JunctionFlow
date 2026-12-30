@@ -19,7 +19,7 @@ namespace JunctionFlow
         private EndFrameBarrier barrier;
         private SimulationSystem simulation;
         private EntityQuery cars, tagged;
-        private int previous, errors, reports, lastManual;
+        private int previous, errors, reports, lastManual, lastGuarded, lastUnknown;
         protected override void OnCreate()
         {
             base.OnCreate();
@@ -45,11 +45,14 @@ namespace JunctionFlow
                 return;
             }
             uint frame = simulation.frameIndex;
-            if (reports < 4 && (frame & 2047) == 0 && (previous != Flow.Accepted || lastManual != Flow.Manual))
+            if (reports < 4 && (frame & 2047) == 0 && (previous != Flow.Accepted ||
+                lastManual != Flow.Manual || lastGuarded != Flow.Guarded || lastUnknown != Flow.Unknown))
             {
                 previous = Flow.Accepted; lastManual = Flow.Manual; reports++;
+                lastGuarded = Flow.Guarded; lastUnknown = Flow.Unknown;
                 Debug.Log("[JunctionFlow] frame=" + frame + " reviewed=" + Flow.Reviewed +
-                    " auto=" + (previous - lastManual) + " manual=" + lastManual);
+                    " auto=" + (previous - lastManual) + " manual=" + lastManual +
+                    " guarded=" + lastGuarded + " unknown=" + lastUnknown);
             }
             cars.SetSharedComponentFilter(new UpdateFrame((frame + 8) % 16));
             var job = new SelectJob {

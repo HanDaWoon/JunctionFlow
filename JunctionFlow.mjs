@@ -3,7 +3,7 @@
  *
  * Id: JunctionFlow
  * Author: JunctionFlow
- * Version: 1.1.0
+ * Version: 1.2.1
  * Dependencies:
  */
 const { createElement: h, useState, useEffect } = window.React;
@@ -21,22 +21,24 @@ const close = () => trigger(group, "open", false);
 const ko = {
     title: "교차로 출구 검사", close: "닫기", pick: "지도에서 신호 교차로의 중심을 클릭하세요.",
     miss: "선택할 수 없는 곳입니다. 신호 교차로를 다시 클릭하세요.",
-    node: "교차로 #", normal: "자동 판단", applied: "출구 검사 해제 중", saved: "해제 설정 저장됨",
+    node: "교차로 #", normal: "자동 보정", applied: "수동 해제 설정", saved: "해제 설정 저장됨",
     apply: "이 교차로에서 검사 해제", restore: "이 교차로 원상복귀",
     off: "Junction Flow가 꺼져 있습니다. 설정에서 켜면 저장된 선택이 적용됩니다.",
     failed: "차량 정보를 확인할 수 없어 처리를 중단했습니다.",
-    warning: "녹색 신호에 출구가 막혀도 차량이 진입해 꼬리물기가 생길 수 있습니다.",
+    rule: "수동 해제 시 녹색 신호에서 출구 검사를 건너뜁니다. 출구가 막혀 진입할 공간이 없으면 해당 방향에만 게임 기본 검사를 적용하고, 공간이 생기면 다시 건너뜁니다.",
+    warning: "꼬리물기로 다른 방향의 통행이 막힐 수 있습니다.",
     count: n => "이 도시에서 선택한 곳 " + n + "개",
     clear: "전체 원상복귀", confirm: n => n + "곳 모두 복귀", cancel: "취소", done: "우클릭 또는 Esc로 닫기"
 };
 const en = {
     title: "Junction exit checks", close: "Close", pick: "Click the center of a signalized junction on the map.",
     miss: "No eligible junction here. Click a junction with traffic lights.",
-    node: "Junction #", normal: "Automatic", applied: "Exit check off", saved: "Override saved",
+    node: "Junction #", normal: "Automatic", applied: "Manual override", saved: "Override saved",
     apply: "Skip exit check here", restore: "Restore automatic checks",
     off: "Junction Flow is off. Turn it on in settings to use your saved selections.",
     failed: "Vehicle checks stopped because navigation data is unavailable.",
-    warning: "On green, cars can enter even if the exit is blocked. They may obstruct cross traffic.",
+    rule: "Manual mode skips exit checks on green. If a blocked exit leaves no room, the game checks that direction again. Skipping resumes when space opens up.",
+    warning: "Vehicles can still obstruct cross traffic.",
     count: n => "Selected in this city · " + n,
     clear: "Restore all", confirm: n => "Restore all " + n, cancel: "Cancel", done: "Right-click or press Esc to close"
 };
@@ -67,6 +69,7 @@ function Panel({ state, t }) {
                 onClick: () => trigger(group, "set", state.id, state.version, !state.applied)
             }, state.applied ? t.restore : t.apply))
             : h("div", { className: "jf-guide" }, state.missed ? t.miss : t.pick),
+        allowed && picked && h("div", { className: "jf-guide" }, t.rule),
         allowed && h("div", { className: "jf-note" }, t.warning),
         h("div", { className: "jf-row jf-summary" },
             h("span", null, t.count(state.count)),
